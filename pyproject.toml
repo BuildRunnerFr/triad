@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,9 +8,10 @@ version = "0.5.0"
 description = "Plateforme d'audit cyber contradictoire NIS2 (Dit / Écrit / Réel) sur Google Cloud Run & Vertex AI"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Proprietary — Deloitte Risk Advisory Cyber" }
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
 authors = [
-  { name = "Deloitte Risk Advisory Cyber" },
+  { name = "Équipe TRIAD" },
 ]
 keywords = ["nis2", "cybersecurity", "grc", "audit", "google-adk", "vertex-ai", "cloud-run"]
 dependencies = [

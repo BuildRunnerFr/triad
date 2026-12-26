@@ -1,1 +1,1 @@
-"""Le Souffleur — Assistant d'audit de conformité NIS2 (Deloitte x Google Cloud)."""
+"""TRIAD, audit de conformité NIS2 (hackathon Deloitte × Google Cloud)."""

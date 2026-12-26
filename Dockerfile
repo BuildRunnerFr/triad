@@ -22,7 +22,7 @@ FROM python:3.11-slim AS runtime
 
 LABEL org.opencontainers.image.title="TRIAD — Audit Cyber Contradictoire NIS2" \
       org.opencontainers.image.description="Plateforme d'audit NIS2 (Dit / Écrit / Réel) sur Google Cloud Run & Vertex AI" \
-      org.opencontainers.image.vendor="Deloitte Risk Advisory Cyber"
+      org.opencontainers.image.vendor="Équipe TRIAD"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
