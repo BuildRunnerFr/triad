@@ -415,7 +415,8 @@ def render_terraform_remediation_hcl(
     now_iso = datetime.now(timezone.utc).isoformat()
     client_name = _hcl_escape_string(syn.get("client", "Centre Hospitalier de Valmont"))
     project_default = _hcl_escape_string(project_id or "ch-valmont-demo")
-    region_default = _hcl_escape_string(region or "europe-west9")
+    # « global », « eu » et « us » sont des endpoints Vertex AI, pas des régions de ressources.
+    region_default = _hcl_escape_string(region if "-" in region else "europe-west9")
     chain_label = "VALIDE" if chain_info.get("valide") else "ALTÉRÉE"
     nb_entrees = chain_info.get("nb_entrees", 0)
 

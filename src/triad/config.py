@@ -31,9 +31,9 @@ class Settings:
     """Paramètres d'exécution de TRIAD."""
 
     project_id: str = os.getenv("PROJECT_ID", "")
-    vertex_location: str = os.getenv("VERTEX_LOCATION", "europe-west9")
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    gemini_fallback_model: str = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-2.5-flash")
+    vertex_location: str = os.getenv("VERTEX_LOCATION", "global")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen")
+    gemini_fallback_model: str = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
     use_gcp_snapshot: bool = _as_bool(os.getenv("USE_GCP_SNAPSHOT"), default=True)
     use_demo_cache: bool = _as_bool(os.getenv("USE_DEMO_CACHE"), default=False)
     use_dlp_api: bool = _as_bool(os.getenv("USE_DLP_API"), default=False)
@@ -53,9 +53,9 @@ def get_settings() -> Settings:
     """Retourne les paramètres courants relus depuis l'environnement."""
     return Settings(
         project_id=os.getenv("PROJECT_ID", ""),
-        vertex_location=os.getenv("VERTEX_LOCATION", "europe-west9"),
-        gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
-        gemini_fallback_model=os.getenv("GEMINI_FALLBACK_MODEL", "gemini-2.5-flash"),
+        vertex_location=os.getenv("VERTEX_LOCATION", "global"),
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-4-hydrogen"),
+        gemini_fallback_model=os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite"),
         use_gcp_snapshot=_as_bool(os.getenv("USE_GCP_SNAPSHOT"), default=True),
         use_demo_cache=_as_bool(os.getenv("USE_DEMO_CACHE"), default=False),
         use_dlp_api=_as_bool(os.getenv("USE_DLP_API"), default=False),

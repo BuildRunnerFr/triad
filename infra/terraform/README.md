@@ -2,6 +2,8 @@
 
 Ce module Terraform provisionne l'infrastructure de production souveraine (**`europe-west9` — Paris**) pour **TRIAD**, la plateforme d'audit cyber contradictoire **NIS2** (*Le Dit / L'Écrit / Le Réel*).
 
+> **Où Gemini traite les textes.** `gemini-4-hydrogen` n'est pas servi à Paris : il passe par l'endpoint Vertex AI `global`, sans garantie sur la région de traitement. Pour rester dans l'Union européenne, choisir `vertex_location = "eu"`.
+
 ---
 
 ## Architecture & Garanties de Sécurité

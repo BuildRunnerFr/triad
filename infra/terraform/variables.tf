@@ -15,15 +15,15 @@ variable "region" {
 }
 
 variable "vertex_location" {
-  description = "Région ou endpoint Vertex AI utilisé par les agents Google ADK / Gemini."
+  description = "Endpoint Vertex AI utilisé par les agents Google ADK / Gemini : global, ou eu pour garder le traitement dans l'Union européenne (gemini-4-hydrogen n'est pas servi à Paris)."
   type        = string
-  default     = "europe-west9"
+  default     = "global"
 }
 
 variable "gemini_model" {
   description = "Modèle Gemini invoqué sur Vertex AI par le pipeline TRIAD."
   type        = string
-  default     = "gemini-2.5-flash"
+  default     = "gemini-4-hydrogen"
 }
 
 variable "service_name" {

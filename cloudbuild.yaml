@@ -10,7 +10,8 @@ substitutions:
   _SERVICE_NAME: triad
   _SA_NAME: triad-auditor
   _IMAGE_TAG: latest
-  _GEMINI_MODEL: gemini-2.5-flash
+  _VERTEX_LOCATION: global # ou eu, pour un traitement dans l'Union européenne
+  _GEMINI_MODEL: gemini-4-hydrogen
   _USE_GCP_SNAPSHOT: "false"
   _ALLOW_UNAUTH_FLAG: --no-allow-unauthenticated
 
@@ -70,7 +71,7 @@ steps:
       - --port=8080
       - --cpu-boost
       - --service-account=${_SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com
-      - --set-env-vars=PROJECT_ID=${PROJECT_ID},VERTEX_LOCATION=${_REGION},GEMINI_MODEL=${_GEMINI_MODEL},USE_GCP_SNAPSHOT=${_USE_GCP_SNAPSHOT},LOG_FORMAT=json
+      - --set-env-vars=PROJECT_ID=${PROJECT_ID},VERTEX_LOCATION=${_VERTEX_LOCATION},GEMINI_MODEL=${_GEMINI_MODEL},USE_GCP_SNAPSHOT=${_USE_GCP_SNAPSHOT},LOG_FORMAT=json
       - ${_ALLOW_UNAUTH_FLAG}
 
 images:
