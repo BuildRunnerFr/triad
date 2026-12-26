@@ -6,7 +6,6 @@
 
 **L'audit cyber NIS2 contradictoire : quatre agents IA confrontent les déclarations de la DSI,<br/>sa documentation et la configuration réelle de son cloud, puis scellent les preuves.**
 
-[![Démo en ligne](https://img.shields.io/badge/D%C3%A9mo-en%20ligne-7DC42A?style=for-the-badge)](https://triad-311153381291.europe-west9.run.app)
 [![Vidéo](https://img.shields.io/badge/Vid%C3%A9o-35%20s-141A16?style=for-the-badge)](docs/media/triad-demo.mp4)
 
 ![Google ADK](https://img.shields.io/badge/Google%20ADK-multi--agents-4285F4?logo=google&logoColor=white)
@@ -15,7 +14,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.11-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React%2019-Vite%20·%20Three.js-61DAFB?logo=react&logoColor=black)
 
-*Hackathon Deloitte × Google Cloud*
+*2e au Hackathon Deloitte × Google Cloud, 18 novembre 2026*
 
 <br/>
 
@@ -31,11 +30,11 @@ Dans un audit NIS2, le consultant reçoit trois versions de la vérité : **ce q
 
 ## La réponse de TRIAD
 
-En un clic, TRIAD confronte les trois sources, constat par constat. Chaque contradiction devient une **rupture** documentée, sourcée et rattachée à l'article NIS2 concerné. Rien ne sort sans la signature d'un consultant, et tout le dossier est scellé par une chaîne d'empreintes SHA-256 vérifiable hors ligne.
+En un clic, TRIAD confronte les trois sources, constat par constat. Chaque contradiction devient une **rupture** documentée, sourcée et rattachée à l'article NIS2 concerné. Les 12 livrables du dossier de preuve restent verrouillés tant qu'un consultant n'a pas signé, et le registre est chaîné par des empreintes SHA-256 vérifiables hors ligne.
 
 | | Source | Comment TRIAD la lit |
 | :---: | :--- | :--- |
-| 🔵 | **Le Dit** | Notes d'entretien avec la DSI, anonymisées à l'entrée |
+| 🔵 | **Le Dit** | Notes d'entretien avec la DSI, données personnelles masquées à l'entrée |
 | 🟣 | **L'Écrit** | PSSI, PV de test PRA, contrats fournisseurs |
 | 🟢 | **Le Réel** | Configuration Google Cloud, lue **en lecture seule** par 5 sondes : Storage public, pare-feu, sauvegardes WORM, privilèges IAM et clés de comptes de service, Cloud KMS et rétention des journaux |
 
@@ -72,7 +71,7 @@ En un clic, TRIAD confronte les trois sources, constat par constat. Chaque contr
 
 ## Comment ça marche
 
-Quatre agents [Google ADK](https://google.github.io/adk-docs/) propulsés par Gemini, chacun avec les seuls outils dont il a besoin.
+Quatre agents [Google ADK](https://adk.dev/), dont trois interrogent Gemini, chacun avec les seuls outils dont il a besoin.
 
 ```mermaid
 flowchart LR
@@ -80,7 +79,7 @@ flowchart LR
     D -->|suspect| Q["Quarantaine"]
     D -->|nettoyé| A["2 · Analyste conformité<br/>exigences NIS2<br/>+ 5 sondes GCP en lecture seule"]
     GCP[("Google Cloud<br/>configuration réelle")] -.-> A
-    A --> C["3 · Contre-auditeur<br/>vérifie chaque citation<br/>fixe la gravité"]
+    A --> C["3 · Contre-auditeur<br/>vérifie chaque citation<br/>baisse la confiance<br/>si elle est introuvable"]
     C --> G["4 · Garde du corps<br/>synthèse + chaîne SHA-256"]
     G -->|"403 tant que non signé"| H(["Consultant<br/>signe"])
     H --> EXP["12 livrables<br/>+ dossier de preuve .zip"]
@@ -93,15 +92,15 @@ flowchart LR
 | **Contre-auditeur** | `verify_quote`, `read_sanitized_doc`, `get_nis2_requirements` | non | non |
 | **Garde du corps** | `assemble_synthesis`, `verify_chain` | non | non |
 
-Tout appel hors de cette liste est intercepté avant exécution, journalisé comme violation dans le registre et arrête le pipeline.
+Tout appel hors de cette liste est refusé avant exécution et journalisé comme violation dans le registre ; l'agent concerné s'arrête, les suivants continuent.
 
 ## Garanties
 
 - 🔒 **Aucune action corrective sur le cloud.** Les sondes lisent la configuration, elles ne la modifient jamais. Les commandes de remédiation sont livrées en *dry-run*, non exécutées.
 - ✍️ **Verrou humain.** Les 12 routes d'export répondent `403` tant qu'un consultant n'a pas signé.
-- ⛓️ **Preuves scellées.** Registre JSONL chaîné par SHA-256, recalculable dans le navigateur (WebCrypto) ; dossier de preuve `.zip` avec manifeste signé HMAC, vérifiable par `sha256sum -c` ou `scripts/verify_bundle.sh`.
-- 🕵️ **Données personnelles masquées** dès l'entrée (noms, courriels, téléphones, IBAN), y compris les adresses humaines remontées par la sonde IAM.
-- 🎬 **Audit rejouable.** Le bouton « Rejouer l'audit » reconstruit toute la séquence (Réception, Sondes, Confrontation, Scellement) depuis le registre.
+- ⛓️ **Preuves scellées.** Registre JSONL chaîné par SHA-256, recalculable dans le navigateur (WebCrypto) ; dossier de preuve `.zip` avec manifeste d'empreintes (signé HMAC si `AUDIT_SIGNING_SECRET` est défini), vérifiable par `sha256sum -c` ou `scripts/verify_bundle.sh`.
+- 🕵️ **Données personnelles masquées** dès l'entrée : courriels, téléphones et IBAN français, numéros de sécurité sociale, et noms écrits après « M. », « Mme », « RSSI : » ou « DSI : ». Un nom seul n'est pas reconnu ; Cloud DLP est en option (`USE_DLP_API=true`). Les adresses humaines remontées par la sonde IAM sont masquées aussi.
+- 🎬 **Audit rejouable.** Le bouton « Rejouer l'audit » reconstruit toute la séquence (Réception, Sondes, Confrontation, Scellement) depuis le registre et la synthèse.
 
 ---
 
@@ -150,11 +149,12 @@ Dans l'interface : **Mission → Démo Valmont → Auditer AVANT puis APRÈS**, 
 - Options : IAP, Cloud Armor (OWASP, limitation de débit, filtrage UE), egress VPC, politiques d'organisation, alertes de sécurité, sonde de disponibilité, budget FinOps.
 - **CI/CD** : GitHub Actions (`.github/workflows/ci.yml`) et Cloud Build (`cloudbuild.yaml`).
 
-> **État du déploiement de démonstration.** Le compte du hackathon ne peut pas attribuer de rôles IAM sur le projet : la démo en ligne tourne donc avec le compte de service Compute par défaut, et non avec `triad-auditor`. Un propriétaire du projet peut créer ce compte en une commande, puis redéployer ; `make deploy` le détecte et l'utilise automatiquement :
+> **Déployer avec `triad-auditor`.** La démo du hackathon n'est plus en ligne. Elle tournait avec le compte de service Compute par défaut, car le compte du hackathon ne pouvait pas attribuer de rôles IAM. Pour un nouveau déploiement, un propriétaire du projet crée `triad-auditor` en une commande ; `make deploy` le détecte et l'utilise automatiquement. Le service est privé par défaut (accès par IAM) :
 >
 > ```bash
-> PROJECT_ID=votre-projet ./scripts/setup_least_privilege_sa.sh
-> ALLOW_UNAUTH=true make deploy && make deploy-check
+> export PROJECT_ID=votre-projet
+> ./scripts/setup_least_privilege_sa.sh
+> make deploy && make deploy-check
 > ```
 
 </details>
@@ -162,13 +162,13 @@ Dans l'interface : **Mission → Démo Valmont → Auditer AVANT puis APRÈS**, 
 <details>
 <summary><b>Les 12 livrables du dossier de preuve</b></summary>
 
-Rapport NIS2 · Matrice GRC (CSV) · Synthèse scellée (JSON) · Playbook `gcloud` en dry-run · Courriel au DSI · Registre d'audit chaîné · Pré-notification ANSSI (Art. 23) · Brief COMEX (Art. 20) · Remédiation Terraform · Guide d'entretien contradictoire · Registre des arbitrages GRC · Évaluation CNIL (RGPD Art. 33), avec un `MANIFEST_SHA256.txt` signé.
+Rapport NIS2 · Matrice GRC (CSV) · Synthèse scellée (JSON) · Playbook `gcloud` en dry-run · Courriel au DSI · Registre d'audit chaîné · Pré-notification ANSSI (Art. 23) · Brief COMEX (Art. 20) · Remédiation Terraform · Guide d'entretien contradictoire · Registre des arbitrages GRC · Évaluation CNIL (RGPD Art. 33), avec un `MANIFEST_SHA256.txt`, signé si `AUDIT_SIGNING_SECRET` est défini.
 
 </details>
 
 ## Stack
 
-**Backend** : Python 3.11, FastAPI, Google ADK, Gemini sur Vertex AI, SDK Google Cloud (Storage, Compute, IAM, KMS, Logging).<br/>
+**Backend** : Python 3.11, FastAPI, Google ADK, Gemini sur Vertex AI, SDK Google Cloud (Storage, Compute, DLP en option) et API REST (IAM, KMS, Logging).<br/>
 **Frontend** : React 19, Vite, Tailwind CSS 4, Three.js (topologie, carottage), GSAP, Framer Motion.<br/>
 **Infra** : Cloud Run, Terraform, Secret Manager, Cloud Build, GitHub Actions.
 
@@ -181,8 +181,12 @@ tests/            Tests unitaires, API et sécurité
 data/             Cas de démonstration (Centre hospitalier de Valmont)
 ```
 
+## Équipe
+
+Projet réalisé en équipe pour le Hackathon Deloitte × Google Cloud.
+
 ---
 
 <div align="center">
-<sub>Projet réalisé pour le Hackathon Deloitte × Google Cloud. Le cas « Centre hospitalier de Valmont » est fictif.<br/>© 2026 BuildRunnerFr · tous droits réservés, voir <a href="LICENSE">LICENSE</a>.</sub>
+<sub>Projet indépendant : ni Deloitte ni Google ne l'éditent ou ne le cautionnent. Le cas « Centre hospitalier de Valmont » est fictif.<br/>© 2026 BuildRunnerFr · tous droits réservés, voir <a href="LICENSE">LICENSE</a>.</sub>
 </div>
