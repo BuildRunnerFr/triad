@@ -110,11 +110,11 @@ Tout appel hors de cette liste est refusé avant exécution et journalisé comme
 git clone https://github.com/BuildRunnerFr/triad.git && cd triad
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # PROJECT_ID, VERTEX_LOCATION, GEMINI_MODEL
+cp .env.example .env        # réglé pour la démo, sans compte Google Cloud
 make demo                   # → http://localhost:8080
 ```
 
-Sans projet Google Cloud, laissez `USE_GCP_SNAPSHOT=true` et `USE_DEMO_CACHE=true` dans `.env` : TRIAD rejoue alors le cas du **Centre hospitalier de Valmont** à partir d'un instantané. En production, les sondes interrogent le vrai projet GCP.
+Sans projet Google Cloud, laissez `USE_GCP_SNAPSHOT=true` et `USE_DEMO_CACHE=true` dans `.env` : TRIAD rejoue alors le cas du **Centre hospitalier de Valmont** à partir d'un instantané de la configuration et d'une analyse enregistrée. Les constats sont alors toujours ceux de Valmont, même avec d'autres documents : pour une vraie analyse, indiquez `PROJECT_ID` et mettez `USE_DEMO_CACHE=false`. En production, les sondes interrogent le vrai projet GCP.
 
 Dans l'interface : **Mission → Démo Valmont → Auditer AVANT puis APRÈS**, puis parcourez Cockpit, Investigation, Comparateur et Livrables.
 
