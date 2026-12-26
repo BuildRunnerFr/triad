@@ -2,7 +2,7 @@
 .PHONY: help lint build-ui test test-live demo tf-validate sbom-check ci-validate check-all release-check verify-bundle verify-snapshot docker-build docker-smoke deploy deploy-check
 
 PYTHON        := $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
-GCLOUD        := $(shell command -v gcloud 2>/dev/null || echo /home/farouk/google-cloud-sdk/bin/gcloud)
+GCLOUD        := $(shell command -v gcloud 2>/dev/null || echo gcloud)
 CONTAINER_CLI := $(shell command -v docker 2>/dev/null || command -v podman 2>/dev/null || echo docker)
 
 PROJECT_ID      ?= $(shell if [ -f .env ]; then sed -n 's/^PROJECT_ID=//p' .env | head -n1; fi)

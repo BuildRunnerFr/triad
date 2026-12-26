@@ -6,9 +6,9 @@ Ce dépôt contient **TRIAD**, une plateforme d'audit de conformité **NIS2** pr
 - **Scénario de démonstration (`data/`)** : Audit NIS2 du Centre Hospitalier de Valmont en deux phases comparatives (`AVANT` / `APRÈS` entretiens contradictoires), croisant le **Dit** (`notes_entretien_DSI.md`), l'**Écrit** (`PSSI_CH_Valmont.md`, `PV_test_restauration.md`, `annexe_fournisseur_maintenance.md`) et le **Réel** (`gcp_snapshot.json` / sondes GCP lecture seule).
 - **Pipeline ADK 4 agents (`src/triad/agents/`)** :
   1. `douanier.py` : contrôle documentaire, détection d'injection de prompt et masquage PII/DLP.
-  2. `garde_du_corps.py` : 5 sondes GCP strictement en **lecture seule** (`storage`, `firewall`, `backup`, `iam_privileges`, `kms_and_logging`).
-  3. `analyste.py` : croisement NIS2 Art. 21 & 23, matrices de couverture, risque tiers (Art. 21 §2 d), continuité RTO/RPO (Art. 21 §2 c) et correspondance HDS / ISO 27001 / RGPD.
-  4. `contre_auditeur.py` : contre-audit critique, vérification des citations exactes et cohérence `AVANT` / `APRÈS`.
+  2. `analyste.py` : 5 sondes GCP strictement en **lecture seule** (`storage`, `firewall`, `backup`, `iam_privileges`, `kms_and_logging`), puis croisement NIS2 Art. 21 & 23, matrices de couverture, risque tiers (Art. 21 §2 d), continuité RTO/RPO (Art. 21 §2 c) et correspondance HDS / ISO 27001 / RGPD.
+  3. `contre_auditeur.py` : contre-audit critique, vérification des citations exactes et cohérence `AVANT` / `APRÈS`.
+  4. `garde_du_corps.py` : assemblage de la synthèse et vérification de la chaîne SHA-256, sans appel à Gemini.
 - **12 Livrables sous verrou humain `HTTP 403` (`src/triad/api/app.py`)** : `report`, `mail`, `json`, `playbook`, `csv`, `bundle` (archive `.zip` v6 à 12 pièces + `MANIFEST_SHA256.txt`), `anssi-draft` (Art. 23), `comex-brief` (Art. 20), `terraform` (GitOps `.tf`), `interview-guide`, `risk-register` (GRC) et `cnil-draft` (RGPD Art. 33/34). Débloqués uniquement après `POST /api/validate` (et re-verrouillés si un arbitrage GRC est modifié via `PATCH /api/findings/{id}/decision`).
 
 ## Structure du Dépôt
@@ -29,8 +29,8 @@ Ce dépôt contient **TRIAD**, une plateforme d'audit de conformité **NIS2** pr
 - `Dockerfile`, `cloudbuild.yaml`, `.github/workflows/ci.yml`, `Makefile` : Build multi-stage (`uvicorn` PID 1, `--timeout-keep-alive 30 --no-server-header`), CI/CD et déploiement.
 
 ## État Actuel Cloud Run & Infra GCP
-- **Projet GCP cible** : `deloitteinnov26par-595` (à configurer en local via `.env` copié depuis `.env.example`, jamais commité).
-- **Service Cloud Run déployé** : `triad` dans `europe-west9` (`PORT=8080`, `--cpu-boost`, `LOG_FORMAT=json`), URL publique actuelle : `https://triad-311153381291.europe-west9.run.app`.
+- **Projet GCP cible** : `votre-projet-gcp` (à configurer en local via `.env` copié depuis `.env.example`, jamais commité).
+- **Service Cloud Run** : `triad` dans `europe-west9` (`PORT=8080`, `--cpu-boost`, `LOG_FORMAT=json`). La démo du hackathon n'est plus en ligne.
 - **Vertex AI** : `VERTEX_LOCATION=global`, `GEMINI_MODEL=gemini-4-hydrogen`.
 - **Compte de service & Terraform (`infra/terraform/`)** :
   - `Makefile` (`deploy`) vérifie si `triad-auditor@<PROJECT_ID>.iam.gserviceaccount.com` existe/est accessible et bascule sinon sur le compte de service Cloud Run par défaut.
@@ -51,9 +51,8 @@ PYTHONPATH=src .venv/bin/pytest -v tests/ -k "not live"
 # 4. Certification E2E complète sans Docker
 make release-check
 
-# 5. Déploiement Cloud Run (europe-west9)
-ALLOW_UNAUTH=true make deploy && make deploy-check   # accès public démo
-make deploy && make deploy-check                   # accès privé IAM
+# 5. Déploiement Cloud Run (europe-west9), accès privé par IAM
+make deploy && make deploy-check
 ```
 
 ## Règles Non-Négociables

@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> Faits déduits du dépôt (README, AGENTS.md, code, données de démo) pendant une session non accompagnée ; l'utilisateur a donné « carte blanche » sur le visuel. Les éléments marqués *(déduit)* sont à confirmer.
+> Fiche rédigée à partir du README, d'AGENTS.md, du code et des données de démonstration. Les éléments marqués *(déduit)* sont à confirmer.
 
 ## Platform
 
@@ -51,7 +51,7 @@ La triangulation contradictoire Dit × Écrit × Réel, avec citations vérifié
 ## Product Principles
 
 1. La preuve avant l'affirmation : chaque constat montre sa source exacte.
-2. L'humain signe : rien ne sort sans attestation explicite.
+2. L'humain signe : les 12 livrables restent verrouillés sans attestation explicite.
 3. La contradiction est le signal : l'écart Dit/Écrit/Réel est l'information principale.
 4. Lecture seule sur le client : l'outil observe, il ne modifie jamais.
 5. Défendable devant un COMEX : chiffres cohérents, vocabulaire de consultant, pas de jargon d'ingénieur.

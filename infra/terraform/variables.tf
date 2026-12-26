@@ -133,7 +133,7 @@ variable "allow_unauthenticated" {
 }
 
 variable "authorized_invokers" {
-  description = "Liste des principaux IAM autorisés à invoquer Cloud Run lorsque allow_unauthenticated = false (ex: group:cyber@deloitte.fr)."
+  description = "Liste des principaux IAM autorisés à invoquer Cloud Run lorsque allow_unauthenticated = false (ex: group:cyber@example.com)."
   type        = list(string)
   default     = []
 }

@@ -36,4 +36,4 @@ for ROLE in "projects/${PROJECT_ID}/roles/${ROLE_ID}" roles/browser roles/iam.se
   echo "OK : $ROLE"
 done
 
-echo "Terminé. Redéployez : ALLOW_UNAUTH=true make deploy && make deploy-check"
+echo "Terminé. Redéployez : make deploy && make deploy-check"

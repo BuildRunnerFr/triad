@@ -5,7 +5,7 @@
 **Date d'approbation :** 15 janvier 2025  
 **Propriétaire :** Direction des Systèmes d'Information et de la Sécurité  
 **Responsable de la Sécurité des Systèmes d'Information (RSSI) :** Claire Moreau  
-**Contact RSSI :** claire.moreau@ch-valmont.fr — Tél. : +33 4 72 18 45 90  
+**Contact RSSI :** claire.moreau@ch-valmont.fr — Tél. : +33 4 65 71 45 90  
 **Classification :** Usage interne — Diffusion restreinte  
 
 ---
@@ -89,7 +89,7 @@ Un exercice de restauration et de bascule PRA doit être mené au moins une fois
 ## §6. Gestion et notification des incidents de sécurité
 
 ### §6.1 Détection et réponse
-Tout collaborateur ou prestataire constatant un comportement anormal (rançongiciel, fuite suspectée, accès non autorisé, indisponibilité critique) doit alerter immédiatement la cellule de crise cyber via l'astreinte RSSI (claire.moreau@ch-valmont.fr / +33 4 72 18 45 90). Les journaux d'événements de sécurité sont centralisés et conservés 12 mois.
+Tout collaborateur ou prestataire constatant un comportement anormal (rançongiciel, fuite suspectée, accès non autorisé, indisponibilité critique) doit alerter immédiatement la cellule de crise cyber via l'astreinte RSSI (claire.moreau@ch-valmont.fr / +33 4 65 71 45 90). Les journaux d'événements de sécurité sont centralisés et conservés 12 mois.
 
 ### §6.2 Notification réglementaire (NIS2)
 Conformément à l'article 23 de la directive NIS2, tout incident significatif affectant la continuité des soins ou la sécurité des systèmes essentiels fait l'objet :

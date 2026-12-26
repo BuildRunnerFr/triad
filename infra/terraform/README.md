@@ -12,7 +12,7 @@ flowchart LR
     WAF --> CR["Cloud Run v2 : triad<br/>(europe-west9, non-root)"]
     MON["Cloud Monitoring<br/>Uptime + Alerte Budget"] -.->|"/api/health & FinOps"| CR
     CR -->|"Identité sans clé JSON"| SA["Service Account<br/>triad-auditor"]
-    SA -->|"roles/aiplatform.user"| VAI["Vertex AI Gemini<br/>(4 agents ADK)"]
+    SA -->|"roles/aiplatform.user"| VAI["Vertex AI Gemini<br/>(3 des 4 agents ADK)"]
     SA -->|"secretAccessor (scopé)"| SEC["Secret Manager<br/>(réplication europe-west9)"]
     SA -->|"Rôle custom triadMetadataAuditor<br/>+ roles/browser + iam.securityReviewer"| META["Métadonnées GCP auditées<br/>(Storage IAM, Firewall, KMS, Logging)"]
     SA -.->|"⛔ 403 Forbidden"| OBJ["Objets métier clients<br/>(storage.objects.get exclu)"]

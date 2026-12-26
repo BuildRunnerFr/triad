@@ -130,7 +130,7 @@ def build_sbom() -> tuple[dict, dict]:
     app_desc = str(proj.get("description", ""))
     app_ref = f"pkg:generic/{app_name}@{app_version}"
 
-    serial_uuid = uuid.uuid5(uuid.NAMESPACE_URL, f"https://triad.cyber.deloitte.fr/sbom/{py_sha}/{npm_sha}")
+    serial_uuid = uuid.uuid5(uuid.NAMESPACE_URL, f"https://github.com/BuildRunnerFr/triad/sbom/{py_sha}/{npm_sha}")
 
     components_by_ref: dict[str, dict] = {}
     deps_by_ref: dict[str, set[str]] = {app_ref: set()}

@@ -1,1 +1,1 @@
-"""Tests automatisés de Le Souffleur."""
+"""Tests automatisés de TRIAD."""

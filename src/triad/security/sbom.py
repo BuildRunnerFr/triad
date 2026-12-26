@@ -92,7 +92,7 @@ def compute_runtime_cyclonedx_sbom_uncached(root: Path) -> dict[str, Any]:
 
         serial_uuid = uuid.uuid5(
             uuid.NAMESPACE_URL,
-            f"https://triad.cyber.deloitte.fr/sbom/{py_sha}/{npm_sha}",
+            f"https://github.com/BuildRunnerFr/triad/sbom/{py_sha}/{npm_sha}",
         )
 
         components_by_ref: dict[str, dict[str, Any]] = {}
@@ -336,7 +336,7 @@ def compute_runtime_cyclonedx_sbom_uncached(root: Path) -> dict[str, Any]:
     ).hexdigest()
     serial_uuid = uuid.uuid5(
         uuid.NAMESPACE_URL,
-        f"https://triad.cyber.deloitte.fr/sbom/runtime/{py_env_sha}/{dist_sha}",
+        f"https://github.com/BuildRunnerFr/triad/sbom/runtime/{py_env_sha}/{dist_sha}",
     )
 
     sorted_components = [components_by_ref[k] for k in sorted(components_by_ref.keys())]
