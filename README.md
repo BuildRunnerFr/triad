@@ -122,6 +122,8 @@ Dans l'interface : **Mission → Démo Valmont → Auditer AVANT puis APRÈS**, 
 <details>
 <summary><b>Toutes les commandes <code>make</code></b></summary>
 
+`make test`, `make test-live` et `make release-check` demandent les outils de test : `pip install -r requirements-dev.txt`.
+
 | Commande | Rôle |
 | :--- | :--- |
 | `make demo` | Lance TRIAD sur `http://localhost:8080` |

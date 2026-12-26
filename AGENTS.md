@@ -25,7 +25,7 @@ Ce dépôt contient **TRIAD**, une plateforme d'audit de conformité **NIS2** pr
   - **Système visuel de référence : [DESIGN.md](./DESIGN.md)** (monde « étude de cabinet » : papier vert-gris, rail encre, Schibsted Grotesk, rubans de concordance Dit/Écrit/Réel) et [PRODUCT.md](./PRODUCT.md). Toute nouvelle interface s'y conforme.
 - `infra/terraform/` : IaC GCP complète (`main.tf`, `variables.tf`, `outputs.tf`, `terraform.tfvars.example`).
 - `scripts/` : `release_readiness.sh`, `verify_bundle.sh` (v1..v6), `verify_snapshot.sh`, `generate_sbom.sh` (CycloneDX 1.5), `predeploy_check.sh`.
-- `tests/` : `62` tests `pytest` hors-ligne + `1` test `live` Vertex AI.
+- `tests/` : `63` tests `pytest` hors-ligne + `1` test `live` Vertex AI.
 - `Dockerfile`, `cloudbuild.yaml`, `.github/workflows/ci.yml`, `Makefile` : Build multi-stage (`uvicorn` PID 1, `--timeout-keep-alive 30 --no-server-header`), CI/CD et déploiement.
 
 ## État Actuel Cloud Run & Infra GCP
@@ -45,7 +45,7 @@ cd frontend && npx tsc --noEmit && npm run build
 # 2. Vérifications statiques, HCL/YAML, anti-fuite secrets, budget JS (< 350 Ko) & SBOM
 make lint && make ci-validate && make sbom-check
 
-# 3. Tests backend & sécurité (hors appels Vertex AI live)
+# 3. Tests backend & sécurité (hors appels Vertex AI live), après `pip install -r requirements-dev.txt`
 PYTHONPATH=src .venv/bin/pytest -v tests/ -k "not live"
 
 # 4. Certification E2E complète sans Docker

@@ -26,7 +26,7 @@ steps:
     args:
       - -ceu
       - |
-        pip install --no-cache-dir -r requirements.txt
+        pip install --no-cache-dir -r requirements-dev.txt
         PYTHONPATH=src pytest -v tests/ -k "not live"
 
   # 2. Construction de l'image multi-stage (React 19 Vite + Python 3.11 non-root)

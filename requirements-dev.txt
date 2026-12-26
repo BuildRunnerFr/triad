@@ -1,0 +1,4 @@
+# Outils de test, en plus des dépendances de l'application
+-r requirements.txt
+pytest==9.2.0
+pytest-asyncio==1.5.0

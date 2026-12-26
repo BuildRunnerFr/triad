@@ -29,12 +29,12 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: requirements*.txt
 
       - name: Installation des dépendances Python
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
 
       - name: "Vérification syntaxique (make lint : compileall, AST, pyproject.toml, JSON)"
         run: make lint
