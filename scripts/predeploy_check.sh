@@ -31,9 +31,6 @@ echo "OK: Règles d'exclusion .gitignore & .gcloudignore conformes."
 
 # 2. Vérification du manifeste réel Cloud Build (si gcloud est disponible)
 GCLOUD_BIN="$(command -v gcloud 2>/dev/null || true)"
-if [[ -z "${GCLOUD_BIN}" && -x "/home/farouk/google-cloud-sdk/bin/gcloud" ]]; then
-  GCLOUD_BIN="/home/farouk/google-cloud-sdk/bin/gcloud"
-fi
 
 if [[ -n "${GCLOUD_BIN}" ]]; then
   UPLOAD_LIST="$("${GCLOUD_BIN}" meta list-files-for-upload)"
