@@ -2,7 +2,7 @@
 # ==============================================================================
 # Stage 1 — Compilation du frontend React 19 + TypeScript + Vite + Tailwind v4
 # ==============================================================================
-FROM node:20-alpine AS ui-builder
+FROM node:24-alpine AS ui-builder
 
 WORKDIR /app/frontend
 

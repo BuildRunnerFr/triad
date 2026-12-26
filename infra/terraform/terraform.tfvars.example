@@ -1,8 +1,8 @@
 # Configuration type — Déploiement souverain TRIAD (europe-west9 / Paris)
 project_id      = "votre-projet-gcp"
 region          = "europe-west9"
-vertex_location = "europe-west9"
-gemini_model    = "gemini-2.5-flash"
+vertex_location = "global"
+gemini_model    = "gemini-4-hydrogen"
 
 # Sécurité d'accès & Direct VPC Egress (Zero-Trust par défaut : désactiver l'accès public en production)
 allow_unauthenticated = false
